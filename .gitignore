@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+dist/
+
+# OS
+.DS_Store
+
+# 手元だけの設定と記録
+.agent-context.local.md
+.agent-packets/
+.agent-session-progress/
+.claude/settings.local.json
