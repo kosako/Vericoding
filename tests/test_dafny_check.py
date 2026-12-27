@@ -168,7 +168,7 @@ def test_timeout_cleans_up_the_named_container() -> None:
             subprocess.CompletedProcess([], 0),
             subprocess.CompletedProcess([], 0),
         ]
-        assert check.verify("split_all_equal.dfy") is not None
+        assert check.verify("split_all_equal.dfy") == "時間切れ"
     start, stop, delete = run.call_args_list
     argv = start.args[0]
     assert argv[:9] == [
@@ -196,6 +196,50 @@ def test_timeout_cleans_up_the_named_container() -> None:
         "10",
         "split_all_equal.dfy",
     ]
+
+
+@pytest.mark.parametrize(
+    ("listings", "warning"),
+    [
+        (["vericoding-test-other\n"], None),
+        (["vericoding-test\n", "vericoding-test\n", ""], None),
+        (["other\nvericoding-test\n"] * 4, "残っています"),
+        ([subprocess.CompletedProcess([], 1, "service unavailable")], "service unavailable"),
+        ([subprocess.TimeoutExpired("container list", 5)], "timed out"),
+    ],
+)
+def test_timeout_checks_removal_after_delete_fails(
+    listings: list[object], warning: str | None
+) -> None:
+    name = "vericoding-test"
+    responses = [
+        subprocess.TimeoutExpired("container run", 90),
+        subprocess.CompletedProcess([], 0),
+        subprocess.CompletedProcess(
+            [], 1, f'Error: notFound: "container with ID {name} not found"'
+        ),
+        *(
+            subprocess.CompletedProcess([], 0, item) if isinstance(item, str) else item
+            for item in listings
+        ),
+    ]
+    with (
+        patch.object(check, "uuid4") as uuid,
+        patch.object(check, "container", side_effect=responses) as run,
+        patch("time.sleep") as sleep,
+    ):
+        uuid.return_value.hex = "test"
+        reason = check.verify("split.dfy")
+
+    assert reason is not None and reason.startswith("時間切れ")
+    if warning is None:
+        assert reason == "時間切れ"
+    else:
+        assert name in reason and warning in reason
+    checks = run.call_args_list[3:]
+    assert len(checks) == len(listings)
+    assert all(call.args == ("list", "--all", "--quiet") for call in checks)
+    assert sum(call.args[0] for call in sleep.call_args_list) >= len(listings) - 1
 
 
 @pytest.mark.parametrize(("output", "code"), [(GAP, 0), (TIMEOUT, 1)])

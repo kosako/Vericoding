@@ -3,7 +3,9 @@
 import re
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
 from uuid import uuid4
@@ -115,6 +117,34 @@ def setup_error() -> str | None:
     return None
 
 
+def _cleanup_after_timeout(name: str) -> str:
+    # stop 自体が時間切れになっても強制削除を試みる。
+    with suppress(OSError, subprocess.TimeoutExpired):
+        container("stop", name)
+    try:
+        removed = container("delete", "--force", name)
+        if removed.returncode == 0:
+            return "時間切れ"
+        failure = removed.stdout.strip()
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        failure = str(exc)
+
+    # --rm が先に削除した場合と、停止後に数秒遅れて削除する場合がある。
+    warning = f"時間切れ。削除結果を確認してください。{name}"
+    for attempt in range(4):
+        if attempt:
+            time.sleep(1)
+        try:
+            listed = container("list", "--all", "--quiet", timeout=5)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            return f"{warning} 一覧を取得できません。{exc}"
+        if listed.returncode:
+            return f"{warning} 一覧を取得できません。{listed.stdout.strip()}"
+        if name not in listed.stdout.splitlines():
+            return "時間切れ"
+    return f"{warning} コンテナが残っています。{failure}"
+
+
 def verify(filename: str) -> str | None:
     expected = EXPECTED[filename]
     name = f"vericoding-{uuid4().hex}"
@@ -140,13 +170,7 @@ def verify(filename: str) -> str | None:
         )
     except subprocess.TimeoutExpired:
         # run のプロセスを止めてもサービスが管理するコンテナは残り得る。
-        try:
-            container("stop", name)
-        finally:
-            removed = container("delete", "--force", name)
-        if removed.returncode:
-            return f"時間切れ。削除結果を確認してください。{name} {removed.stdout.strip()}"
-        return "時間切れ"
+        return _cleanup_after_timeout(name)
 
     if matches(EXAMPLES / filename, expected, result.returncode, result.stdout):
         return None
