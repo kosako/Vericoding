@@ -25,8 +25,21 @@ RUN set -eu; \
     rm /tmp/z3.whl; \
     z3 --version
 
-RUN dotnet tool install Dafny --version 4.11.0 --tool-path /opt/dafny \
-    && ln -s /opt/dafny/dafny /usr/local/bin/dafny
+RUN set -eu; \
+    mkdir /tmp/dafny; \
+    package=/tmp/dafny/dafny.4.11.0.nupkg; \
+    sha=42f1000c3a8c894a9b362c2ff69adc2756a2484d599e3a0e5ce2f0eabaffe85f; \
+    curl -fsSL -o "$package" https://api.nuget.org/v3-flatcontainer/dafny/4.11.0/dafny.4.11.0.nupkg; \
+    echo "$sha  $package" | sha256sum -c -; \
+    printf '%s\n' \
+      '<configuration><packageSources>' \
+      '  <clear />' \
+      '  <add key="local" value="/tmp/dafny" />' \
+      '</packageSources></configuration>' > /tmp/nuget.config; \
+    dotnet tool install Dafny --version 4.11.0 --tool-path /opt/dafny --configfile /tmp/nuget.config; \
+    rm "$package" /tmp/nuget.config; \
+    rmdir /tmp/dafny; \
+    ln -s /opt/dafny/dafny /usr/local/bin/dafny
 
 USER app
 WORKDIR /work
