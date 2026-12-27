@@ -54,7 +54,7 @@ uv run python -m vericoding.dafny_check
 
 ### 確かめた環境と限界
 
-2026 年 12 月 27 日に、Apple の `container` 上の Linux (aarch64) で元の例を検査しました。
+2026 年 12 月 27 日に、Apple の `container` 上の Linux (aarch64) で照合コマンドを実行し、17 件すべてが期待と一致しました。
 イメージは .NET SDK 8.0、Dafny 4.11.0、Z3 4.14.1 を使います。x86_64 の分岐は未確認です。
 照合はこの版の診断形式に依存します。`uv run pytest -q` では記録した出力などを使い、コンテナも Dafny も起動しません。
 
