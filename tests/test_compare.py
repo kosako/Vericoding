@@ -8,12 +8,12 @@ from vericoding.split_bill.faulty import capped_at_20, capped_at_50
 def test_comparison_results(capsys: pytest.CaptureFixture[str]) -> None:
     compare.main()
     output = capsys.readouterr().out
+    lines = output.splitlines()
     assert "例 5 つで 0 件" in output
-    assert "20 回中 20 回が 0 件" in output
-    assert "（種 0）で 41 件" in output
-    assert "1,000 回中 1,000 回が 1 件以上" in output
-    assert "最少は 19 件" in output
-    assert "10,000 通り、1〜30 人（種 7）" in output
+    assert "10,000 通り、1〜10 人（種 1〜20）で 20 回中 20 回が 0 件" in lines
+    assert "100 通り、1〜30 人（種 0）で 41 件" in lines
+    assert "100 通り、1〜30 人（種 0〜999）で 1,000 回中 1,000 回が 1 件以上。最少は 19 件" in lines
+    assert "10,000 通り、1〜30 人（種 7）" in lines
     assert "正しい版で 0 件" in output
     assert "50 人で打ち切る版で 0 件" in output
     assert "合計 2,000 円" in output

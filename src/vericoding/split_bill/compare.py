@@ -9,6 +9,7 @@ from vericoding.split_bill.correct import split_bill
 from vericoding.split_bill.faulty import capped_at_20, capped_at_50
 
 Split = Callable[[int, int], list[int]]
+MIN_PEOPLE = 1
 EXAMPLES = [(100, 3), (99, 3), (101, 3), (2, 5), (1000, 4)]
 CHECKS = [
     ("人数分ある", properties.has_one_share_per_person),
@@ -32,7 +33,18 @@ def count_failures(split: Split, bills: Iterable[tuple[int, int]]) -> int:
 def random_bills(*, size: int, max_people: int, seed: int) -> Iterator[tuple[int, int]]:
     rng = Random(seed)
     for _ in range(size):
-        yield rng.randint(0, 10_000), rng.randint(1, max_people)
+        yield rng.randint(0, 10_000), rng.randint(MIN_PEOPLE, max_people)
+
+
+def capped_failures_by_seed(size: int, max_people: int, seeds: range) -> list[int]:
+    return [
+        count_failures(capped_at_20, random_bills(size=size, max_people=max_people, seed=seed))
+        for seed in seeds
+    ]
+
+
+def sample_label(size: int, max_people: int) -> str:
+    return f"{size:,} 通り、{MIN_PEOPLE}〜{max_people} 人"
 
 
 def show_example(split: Split, total: int, people: int) -> None:
@@ -46,24 +58,27 @@ def show_example(split: Split, total: int, people: int) -> None:
 def main() -> None:
     print("20 人で打ち切る版")
     print(f"例 {len(EXAMPLES)} つで {count_failures(capped_at_20, EXAMPLES)} 件")
-    narrow = [
-        count_failures(capped_at_20, random_bills(size=10_000, max_people=10, seed=seed))
-        for seed in range(1, 21)
-    ]
-    print(f"10,000 通り、1〜10 人（種 1〜20）で {len(narrow)} 回中 {narrow.count(0)} 回が 0 件")
-    wide = [
-        count_failures(capped_at_20, random_bills(size=100, max_people=30, seed=seed))
-        for seed in range(1000)
-    ]
-    print(f"100 通り、1〜30 人（種 0）で {wide[0]} 件")
+
+    size, max_people, seeds = 10_000, 10, range(1, 21)
+    narrow = capped_failures_by_seed(size, max_people, seeds)
     print(
-        f"100 通り、1〜30 人（種 0〜999）で {len(wide):,} 回中 "
+        f"{sample_label(size, max_people)}（種 {seeds[0]}〜{seeds[-1]}）で "
+        f"{len(narrow)} 回中 {narrow.count(0)} 回が 0 件"
+    )
+
+    size, max_people, seeds = 100, 30, range(1000)
+    wide = capped_failures_by_seed(size, max_people, seeds)
+    label = sample_label(size, max_people)
+    print(f"{label}（種 {seeds[0]}）で {wide[0]} 件")
+    print(
+        f"{label}（種 {seeds[0]}〜{seeds[-1]}）で {len(wide):,} 回中 "
         f"{sum(n > 0 for n in wide):,} 回が 1 件以上。最少は {min(wide)} 件"
     )
     show_example(capped_at_20, 2100, 21)
 
-    controls = list(random_bills(size=10_000, max_people=30, seed=7))
-    print(f"{len(controls):,} 通り、1〜30 人（種 7）")
+    size, max_people, seed = 10_000, 30, 7
+    controls = list(random_bills(size=size, max_people=max_people, seed=seed))
+    print(f"{sample_label(len(controls), max_people)}（種 {seed}）")
     for name, split in [("正しい版", split_bill), ("50 人で打ち切る版", capped_at_50)]:
         print(f"{name}で {count_failures(split, controls)} 件")
     show_example(capped_at_50, 5100, 51)
