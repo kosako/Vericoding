@@ -19,7 +19,7 @@ uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pyt
 
 ## 21 人以上でも 20 人分しか返さない誤りを見つけられるか
 
-例を 5 つ選ぶ方法、人数の範囲を変えて乱数で調べる 2 つの方法、Dafny による証明を比べます (#7)。
+例を 5 つ選ぶ方法、人数の範囲を変えて乱数で調べる 2 つの方法、Dafny による証明を比べます ([#7](https://github.com/kosako/Vericoding/issues/7))。
 Python の結果は次のコマンドで再現できます。Dafny は起動しません。
 
 ```sh
