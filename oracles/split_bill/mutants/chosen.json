@@ -1,0 +1,50 @@
+[
+  {
+    "id": "drop-remainder",
+    "source": "src/splitBill.ts",
+    "find": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ]",
+    "replace": "  return new Array<number>(people).fill(base)",
+    "intent": "余りを切り捨てたままにする",
+    "author": "Claude"
+  },
+  {
+    "id": "one-pays-all",
+    "source": "src/splitBill.ts",
+    "find": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ]",
+    "replace": "  return [total, ...new Array<number>(people - 1).fill(0)]",
+    "intent": "先頭の 1 人が全額を払う",
+    "author": "Claude"
+  },
+  {
+    "id": "remainder-from-last",
+    "source": "src/splitBill.ts",
+    "find": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ]",
+    "replace": "  return [\n    ...new Array<number>(people - remainder).fill(base),\n    ...new Array<number>(remainder).fill(base + 1),\n  ]",
+    "intent": "余りを、並び順の末尾から 1 円ずつ持つ",
+    "author": "Claude"
+  },
+  {
+    "id": "capped-at-20",
+    "source": "src/splitBill.ts",
+    "find": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ]",
+    "replace": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ].slice(0, 20)",
+    "intent": "21 人以上でも、先頭の 20 人分しか返さない",
+    "author": "Claude"
+  },
+  {
+    "id": "capped-at-50",
+    "source": "src/splitBill.ts",
+    "find": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ]",
+    "replace": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ].slice(0, 50)",
+    "intent": "51 人以上でも、先頭の 50 人分しか返さない",
+    "author": "Claude"
+  },
+  {
+    "id": "same-remainder",
+    "source": "src/splitBill.ts",
+    "find": "total % people",
+    "replace": "total - base * people",
+    "intent": "余りを別の式で求める。意味は変わらない",
+    "author": "Claude"
+  }
+]
