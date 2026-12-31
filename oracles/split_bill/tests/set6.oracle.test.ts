@@ -12,6 +12,7 @@ oracleProperty({
   model: () => undefined,
   driver: (bill, observe) => {
     const shares = splitBill(bill.total, bill.people)
+    // 並びでない値が返ると合計の計算で止まるが、道具は先に記録した人数で判定する。
     observe('people', shares.length)
     observe('total', sum(shares))
   },
