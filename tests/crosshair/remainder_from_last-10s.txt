@@ -1,0 +1,4 @@
+/work/vericoding/split_bill/contracts.py:52: info: Not confirmed.
+/work/vericoding/split_bill/contracts.py:53: info: Not confirmed.
+/work/vericoding/split_bill/contracts.py:54: info: Not confirmed.
+/work/vericoding/split_bill/contracts.py:55: error: false when calling check_remainder_from_last(1, 2) (which returns [0, 1])

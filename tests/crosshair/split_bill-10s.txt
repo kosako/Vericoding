@@ -1,0 +1,4 @@
+/work/vericoding/split_bill/contracts.py:16: info: Not confirmed.
+/work/vericoding/split_bill/contracts.py:17: info: Not confirmed.
+/work/vericoding/split_bill/contracts.py:18: info: Not confirmed.
+/work/vericoding/split_bill/contracts.py:19: info: Not confirmed.

@@ -1,0 +1,4 @@
+/work/vericoding/split_bill/contracts.py:40: info: Not confirmed.
+/work/vericoding/split_bill/contracts.py:41: info: Not confirmed.
+/work/vericoding/split_bill/contracts.py:42: error: false when calling check_one_pays_all(2, 2) (which returns [2, 0])
+/work/vericoding/split_bill/contracts.py:43: info: Not confirmed.

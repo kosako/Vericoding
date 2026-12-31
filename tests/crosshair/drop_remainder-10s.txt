@@ -1,0 +1,4 @@
+/work/vericoding/split_bill/contracts.py:28: info: Not confirmed.
+/work/vericoding/split_bill/contracts.py:29: error: false when calling check_drop_remainder(1, 2) (which returns [0, 0])
+/work/vericoding/split_bill/contracts.py:30: info: Not confirmed.
+/work/vericoding/split_bill/contracts.py:31: info: Not confirmed.

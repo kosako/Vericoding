@@ -3,12 +3,11 @@
 import re
 import subprocess
 import sys
-import time
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import suppress
 from dataclasses import dataclass
 from pathlib import Path
-from uuid import uuid4
+
+from vericoding import containers
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "dafny"
 IMAGE = "vericoding-dafny:4.11.0"
@@ -112,86 +111,12 @@ def matches(path: Path, expected: Expectation, returncode: int, output: str) -> 
     return statement == expected.fails_at
 
 
-def container(*args: str, timeout: int = 15) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        ["container", *args],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        encoding="utf-8",
-        timeout=timeout,
-        check=False,
-    )
-
-
-def setup_error() -> str | None:
-    try:
-        if container("list").returncode:
-            return "container サービスを起動してください。container system start"
-        if container("image", "inspect", IMAGE).returncode:
-            return f"イメージを作成してください。container build -t {IMAGE} dafny"
-    except FileNotFoundError:
-        return "Apple の container をインストールしてください。brew install container"
-    except (OSError, subprocess.TimeoutExpired):
-        return "container に接続できません。container system status"
-    return None
-
-
-def _cleanup_after_timeout(name: str) -> str:
-    # stop 自体が時間切れになっても強制削除を試みる。
-    with suppress(OSError, subprocess.TimeoutExpired):
-        container("stop", name)
-    try:
-        removed = container("delete", "--force", name)
-        if removed.returncode == 0:
-            return "時間切れ"
-        failure = removed.stdout.strip()
-    except (OSError, subprocess.TimeoutExpired) as exc:
-        failure = str(exc)
-
-    # --rm が先に削除した場合と、停止後に数秒遅れて削除する場合がある。
-    warning = f"時間切れ。削除結果を確認してください。{name}"
-    for attempt in range(4):
-        if attempt:
-            time.sleep(1)
-        try:
-            listed = container("list", "--all", "--quiet", timeout=5)
-        except (OSError, subprocess.TimeoutExpired) as exc:
-            return f"{warning} 一覧を取得できません。{exc}"
-        if listed.returncode:
-            return f"{warning} 一覧を取得できません。{listed.stdout.strip()}"
-        if name not in listed.stdout.splitlines():
-            return "時間切れ"
-    return f"{warning} コンテナが残っています。{failure}"
-
-
 def verify(filename: str) -> str | None:
     expected = EXPECTED[filename]
     path = EXAMPLES / filename
-    name = f"vericoding-{uuid4().hex}"
-    try:
-        result = container(
-            "run",
-            "--rm",
-            "--progress",
-            "none",
-            "--memory",
-            "2g",
-            "--cpus",
-            "2",
-            "--name",
-            name,
-            "--mount",
-            f"type=bind,source={path.parent},target=/work,readonly",
-            IMAGE,
-            "verify",
-            *expected.args,
-            path.name,
-            timeout=90,
-        )
-    except subprocess.TimeoutExpired:
-        # run のプロセスを止めてもサービスが管理するコンテナは残り得る。
-        return _cleanup_after_timeout(name)
-
+    result = containers.run(IMAGE, path.parent, "verify", *expected.args, path.name)
+    if isinstance(result, str):
+        return result
     if matches(path, expected, result.returncode, result.stdout):
         return None
     target = expected.fails_at or "検査に通る"
@@ -207,13 +132,13 @@ def main() -> int:
             print(f"ファイルがありません。{name}", file=sys.stderr)
         return 1
 
-    error = setup_error()
+    error = containers.setup_error(IMAGE, "dafny")
     if error:
         print(error, file=sys.stderr)
         return 1
 
     failed = False
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=containers.MAX_WORKERS) as pool:
         jobs = {filename: pool.submit(verify, filename) for filename in EXPECTED}
         for filename, job in jobs.items():
             try:
