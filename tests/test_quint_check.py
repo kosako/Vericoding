@@ -1,3 +1,4 @@
+import re
 import subprocess
 from dataclasses import replace
 from pathlib import Path
@@ -97,6 +98,8 @@ ONCE_TLC = replace(ONCE, method="tlc", states=3)
         (RUN, "look_then_take_1-run", 0),
         (RUN, "look_then_take_1-run", 2),
         (ONCE, "take_at_once_1-run", 1),
+        (check.Case("look_then_take", 19, "run", None, limit=39), "look_then_take_19-run", 0),
+        (check.Case("look_then_take", 19, "run", None), "look_then_take_19-run-39", 0),
         (replace(TLC, steps=5), "look_then_take_1-tlc", 1),
         (replace(APALACHE, steps=3), "look_then_take_1-apalache", 1),
         (replace(TLC, violation=TOTAL), "look_then_take_1-tlc", 1),
@@ -151,6 +154,16 @@ def test_trace_must_start_before_the_first_look() -> None:
     output = "[State 1]" + sample("look_then_take_1-run").split("[State 1]")[1]
     for number in range(1, 5):
         output = output.replace(f"[State {number}]", f"[State {number - 1}]")
+    with pytest.raises(ValueError):
+        check.measure(RUN, 1, output)
+
+
+@pytest.mark.parametrize("index", [0, 3])
+def test_rejects_rest_while_someone_can_act(index: int) -> None:
+    # 初期状態では山に 1 枚残り、3 手目の後は山が空でもあきらが取る途中。
+    intro, *states = re.split(r"\[State \d+\]", sample("look_then_take_1-run"))
+    states.insert(index, states[index])
+    output = intro + "".join(f"[State {i}]{state}" for i, state in enumerate(states))
     with pytest.raises(ValueError):
         check.measure(RUN, 1, output)
 

@@ -189,7 +189,10 @@ def check_completion(case: Case, output: str) -> str:
         taken = int(counts[0][0])
         if case.design == "take_at_once" and taken != 10000:
             raise ValueError("最後の 1 枚まで取れなかった回があります。")
-        check_trace(case, output)
+        steps = check_trace(case, output)
+        limit = 20 if case.limit is None else case.limit
+        if steps != limit:
+            raise ValueError(f"{steps} 手でした。期待は {limit} 手です。")
         return f"10,000 回中 {taken:,} 回で山が空になりました"
     if case.method == "apalache":
         if not (
