@@ -1,0 +1,11 @@
+{
+  "name": "vericoding-oracles",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@tanstack/oracles": "0.0.11",
+    "fast-check": "4.11.1",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
