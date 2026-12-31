@@ -250,12 +250,20 @@ def test_failing_original_stops_before_mutations(
     assert not replay
 
 
-def test_mismatches_affect_exit_code(
+def test_mutmut_failure_alone_affects_exit_code(
+    replay: list[int], monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(check, "check_version", lambda version, missed: "")
+    monkeypatch.setenv("FAIL", "show")
+    assert check.main() != 0
+    assert "NG mutmut 組 1" in capsys.readouterr().err
+
+
+def test_fault_mismatch_alone_affects_exit_code(
     replay: list[int], monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     monkeypatch.setattr(check, "run_tests", lambda group, version: "survived")
-    monkeypatch.setenv("FAIL", "show")
     assert check.main() != 0
     errors = capsys.readouterr().err
-    assert "NG mutmut 組 1" in errors
+    assert "NG mutmut" not in errors
     assert "NG 余りを切り捨てる" in errors
