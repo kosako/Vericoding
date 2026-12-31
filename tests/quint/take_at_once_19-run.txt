@@ -1,0 +1,136 @@
+An example execution:
+
+[State 0]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 0, "izumi" -> 0),
+  take_at_once_19::take_at_once::stock: 19
+}
+
+[State 1]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 1, "izumi" -> 0),
+  take_at_once_19::take_at_once::stock: 18
+}
+
+[State 2]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 1, "izumi" -> 1),
+  take_at_once_19::take_at_once::stock: 17
+}
+
+[State 3]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 2, "izumi" -> 1),
+  take_at_once_19::take_at_once::stock: 16
+}
+
+[State 4]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 3, "izumi" -> 1),
+  take_at_once_19::take_at_once::stock: 15
+}
+
+[State 5]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 3, "izumi" -> 2),
+  take_at_once_19::take_at_once::stock: 14
+}
+
+[State 6]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 4, "izumi" -> 2),
+  take_at_once_19::take_at_once::stock: 13
+}
+
+[State 7]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 4, "izumi" -> 3),
+  take_at_once_19::take_at_once::stock: 12
+}
+
+[State 8]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 5, "izumi" -> 3),
+  take_at_once_19::take_at_once::stock: 11
+}
+
+[State 9]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 5, "izumi" -> 4),
+  take_at_once_19::take_at_once::stock: 10
+}
+
+[State 10]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 6, "izumi" -> 4),
+  take_at_once_19::take_at_once::stock: 9
+}
+
+[State 11]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 7, "izumi" -> 4),
+  take_at_once_19::take_at_once::stock: 8
+}
+
+[State 12]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 7, "izumi" -> 5),
+  take_at_once_19::take_at_once::stock: 7
+}
+
+[State 13]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 7, "izumi" -> 6),
+  take_at_once_19::take_at_once::stock: 6
+}
+
+[State 14]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 7, "izumi" -> 7),
+  take_at_once_19::take_at_once::stock: 5
+}
+
+[State 15]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 8, "izumi" -> 7),
+  take_at_once_19::take_at_once::stock: 4
+}
+
+[State 16]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 8, "izumi" -> 8),
+  take_at_once_19::take_at_once::stock: 3
+}
+
+[State 17]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 8, "izumi" -> 9),
+  take_at_once_19::take_at_once::stock: 2
+}
+
+[State 18]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 8, "izumi" -> 10),
+  take_at_once_19::take_at_once::stock: 1
+}
+
+[State 19]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 9, "izumi" -> 10),
+  take_at_once_19::take_at_once::stock: 0
+}
+
+[State 20]
+{
+  take_at_once_19::take_at_once::hands: Map("akira" -> 9, "izumi" -> 10),
+  take_at_once_19::take_at_once::stock: 0
+}
+
+[ok] No violation found (346ms at 28902 traces/second).
+Checked invariants: stock_is_not_negative, cards_add_up
+Trace length statistics: max=21, min=21, average=21.00
+You may increase --max-samples and --max-steps.
+Use --verbosity to produce more (or less) output.
+Observations:
+all_cards_taken was observed in 10000 trace(s) out of 10000 explored (100.00%)
+Use --seed=0x92785 --backend=rust to reproduce.

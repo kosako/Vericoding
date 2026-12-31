@@ -1,0 +1,44 @@
+An example execution:
+
+[State 0]
+{
+  write_back_1::write_back::hands: Map("akira" -> 0, "izumi" -> 0),
+  write_back_1::write_back::seen: Map("akira" -> 0, "izumi" -> 0),
+  write_back_1::write_back::stock: 1
+}
+
+[State 1]
+{
+  write_back_1::write_back::hands: Map("akira" -> 0, "izumi" -> 0),
+  write_back_1::write_back::seen: Map("akira" -> 1, "izumi" -> 0),
+  write_back_1::write_back::stock: 1
+}
+
+[State 2]
+{
+  write_back_1::write_back::hands: Map("akira" -> 0, "izumi" -> 0),
+  write_back_1::write_back::seen: Map("akira" -> 1, "izumi" -> 1),
+  write_back_1::write_back::stock: 1
+}
+
+[State 3]
+{
+  write_back_1::write_back::hands: Map("akira" -> 0, "izumi" -> 1),
+  write_back_1::write_back::seen: Map("akira" -> 1, "izumi" -> 0),
+  write_back_1::write_back::stock: 0
+}
+
+[State 4]
+{
+  write_back_1::write_back::hands: Map("akira" -> 1, "izumi" -> 1),
+  write_back_1::write_back::seen: Map("akira" -> 0, "izumi" -> 0),
+  write_back_1::write_back::stock: 0
+}
+
+[violation] Found an issue (28ms at 107 traces/second).
+  ❌ cards_add_up
+Use --verbosity=3 to show executions.
+Observations:
+all_cards_taken was observed in 3 trace(s) out of 3 explored (100.00%)
+Use --seed=0xa1 --backend=rust to reproduce.
+error: Invariant violated

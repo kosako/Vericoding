@@ -1,0 +1,5 @@
+State 0: Checking 2 state invariants                              I@12:25:13.115
+Step 10: Transition #2 is disabled                                I@12:25:15.210
+Step 10: picking a transition out of 2 transition(s)              I@12:25:15.210
+The outcome is: NoError                                           I@12:25:15.215
+[ok] No violation found (5135ms).

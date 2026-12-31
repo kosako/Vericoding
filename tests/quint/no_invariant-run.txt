@@ -1,0 +1,156 @@
+An example execution:
+
+[State 0]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: 1
+}
+
+[State 1]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 1, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: 1
+}
+
+[State 2]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::stock: 1
+}
+
+[State 3]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 0),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 1),
+  look_then_take_1::look_then_take::stock: 0
+}
+
+[State 4]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 5]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 6]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 7]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 8]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 9]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 10]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 11]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 12]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 13]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 14]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 15]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 16]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 17]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 18]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 19]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[State 20]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[ok] No violation found (413ms at 24213 traces/second).
+Trace length statistics: max=21, min=21, average=21.00
+You may increase --max-samples and --max-steps.
+Use --verbosity to produce more (or less) output.
+Observations:
+all_cards_taken was observed in 10000 trace(s) out of 10000 explored (100.00%)
+Use --seed=0xc5278 --backend=rust to reproduce.

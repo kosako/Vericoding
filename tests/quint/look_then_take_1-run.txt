@@ -1,0 +1,44 @@
+An example execution:
+
+[State 0]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: 1
+}
+
+[State 1]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 1, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: 1
+}
+
+[State 2]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::stock: 1
+}
+
+[State 3]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 0, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 1, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: 0
+}
+
+[State 4]
+{
+  look_then_take_1::look_then_take::hands: Map("akira" -> 1, "izumi" -> 1),
+  look_then_take_1::look_then_take::seen: Map("akira" -> 0, "izumi" -> 0),
+  look_then_take_1::look_then_take::stock: -1
+}
+
+[violation] Found an issue (20ms at 150 traces/second).
+  ❌ stock_is_not_negative
+Use --verbosity=3 to show executions.
+Observations:
+all_cards_taken was observed in 3 trace(s) out of 3 explored (100.00%)
+Use --seed=0xa1 --backend=rust to reproduce.
+error: Invariant violated

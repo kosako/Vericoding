@@ -1,0 +1,100 @@
+An example execution:
+
+[State 0]
+{
+  write_back_19::write_back::hands: Map("akira" -> 0, "izumi" -> 0),
+  write_back_19::write_back::seen: Map("akira" -> 0, "izumi" -> 0),
+  write_back_19::write_back::stock: 19
+}
+
+[State 1]
+{
+  write_back_19::write_back::hands: Map("akira" -> 0, "izumi" -> 0),
+  write_back_19::write_back::seen: Map("akira" -> 19, "izumi" -> 0),
+  write_back_19::write_back::stock: 19
+}
+
+[State 2]
+{
+  write_back_19::write_back::hands: Map("akira" -> 1, "izumi" -> 0),
+  write_back_19::write_back::seen: Map("akira" -> 0, "izumi" -> 0),
+  write_back_19::write_back::stock: 18
+}
+
+[State 3]
+{
+  write_back_19::write_back::hands: Map("akira" -> 1, "izumi" -> 0),
+  write_back_19::write_back::seen: Map("akira" -> 0, "izumi" -> 18),
+  write_back_19::write_back::stock: 18
+}
+
+[State 4]
+{
+  write_back_19::write_back::hands: Map("akira" -> 1, "izumi" -> 1),
+  write_back_19::write_back::seen: Map("akira" -> 0, "izumi" -> 0),
+  write_back_19::write_back::stock: 17
+}
+
+[State 5]
+{
+  write_back_19::write_back::hands: Map("akira" -> 1, "izumi" -> 1),
+  write_back_19::write_back::seen: Map("akira" -> 17, "izumi" -> 0),
+  write_back_19::write_back::stock: 17
+}
+
+[State 6]
+{
+  write_back_19::write_back::hands: Map("akira" -> 2, "izumi" -> 1),
+  write_back_19::write_back::seen: Map("akira" -> 0, "izumi" -> 0),
+  write_back_19::write_back::stock: 16
+}
+
+[State 7]
+{
+  write_back_19::write_back::hands: Map("akira" -> 2, "izumi" -> 1),
+  write_back_19::write_back::seen: Map("akira" -> 16, "izumi" -> 0),
+  write_back_19::write_back::stock: 16
+}
+
+[State 8]
+{
+  write_back_19::write_back::hands: Map("akira" -> 3, "izumi" -> 1),
+  write_back_19::write_back::seen: Map("akira" -> 0, "izumi" -> 0),
+  write_back_19::write_back::stock: 15
+}
+
+[State 9]
+{
+  write_back_19::write_back::hands: Map("akira" -> 3, "izumi" -> 1),
+  write_back_19::write_back::seen: Map("akira" -> 0, "izumi" -> 15),
+  write_back_19::write_back::stock: 15
+}
+
+[State 10]
+{
+  write_back_19::write_back::hands: Map("akira" -> 3, "izumi" -> 1),
+  write_back_19::write_back::seen: Map("akira" -> 15, "izumi" -> 15),
+  write_back_19::write_back::stock: 15
+}
+
+[State 11]
+{
+  write_back_19::write_back::hands: Map("akira" -> 3, "izumi" -> 2),
+  write_back_19::write_back::seen: Map("akira" -> 15, "izumi" -> 0),
+  write_back_19::write_back::stock: 14
+}
+
+[State 12]
+{
+  write_back_19::write_back::hands: Map("akira" -> 4, "izumi" -> 2),
+  write_back_19::write_back::seen: Map("akira" -> 0, "izumi" -> 0),
+  write_back_19::write_back::stock: 14
+}
+
+[violation] Found an issue (28ms at 36 traces/second).
+  ❌ cards_add_up
+Use --verbosity=3 to show executions.
+Observations:
+all_cards_taken was observed in 0 trace(s) out of 1 explored (0.00%)
+Use --seed=0x1 --backend=rust to reproduce.
+error: Invariant violated
