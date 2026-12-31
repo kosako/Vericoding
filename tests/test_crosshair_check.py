@@ -7,7 +7,8 @@ import pytest
 
 from vericoding import containers
 from vericoding import crosshair_check as check
-from vericoding.split_bill import contracts
+from vericoding.split_bill import contracts, correct, faulty
+from vericoding.split_bill.compare import Split
 
 # 実測ログのパス、行番号、関数名を現在の配置に合わせた。
 # 既定と 10 秒の出力が同じ 4 関数では、10 秒のログを兼用する。
@@ -19,6 +20,27 @@ BOUNDED = ["split_bill_up_to_30", "capped_at_20_up_to_30", "capped_at_50_up_to_3
 
 def sample(name: str) -> str:
     return (SAMPLES / f"{name}.txt").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("contract", "split", "people"),
+    [
+        (contracts.check_split_bill, correct.split_bill, 51),
+        (contracts.check_drop_remainder, faulty.drop_remainder, 51),
+        (contracts.check_one_pays_all, faulty.one_pays_all, 51),
+        (contracts.check_remainder_from_last, faulty.remainder_from_last, 51),
+        (contracts.check_capped_at_20, faulty.capped_at_20, 51),
+        (contracts.check_capped_at_50, faulty.capped_at_50, 51),
+        (contracts.check_split_bill_up_to_30, correct.split_bill, 21),
+        (contracts.check_capped_at_20_up_to_30, faulty.capped_at_20, 21),
+        (contracts.check_capped_at_50_up_to_30, faulty.capped_at_50, 21),
+    ],
+)
+def test_contract_calls_named_version(contract: Split, split: Split, people: int) -> None:
+    # 30 人以下では正しい版と 50 人で打ち切る版の戻り値が同じなので、呼び先も調べる。
+    with patch(f"{split.__module__}.{split.__name__}", wraps=split) as called:
+        assert contract(100, people) == split(100, people)
+        called.assert_called_once_with(100, people)
 
 
 @pytest.mark.parametrize("mismatch", [False, True])
