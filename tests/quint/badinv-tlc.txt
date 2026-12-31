@@ -1,0 +1,2 @@
+error: [QNT404] Name 'typo' not found (given with --invariants)
+error: Argument error

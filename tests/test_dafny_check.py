@@ -324,6 +324,7 @@ def test_main_checks_every_file_and_reports_any_mismatch(
     monkeypatch.setattr(check, "EXAMPLES", tmp_path)
 
     def invoke(*args: str, timeout: int) -> subprocess.CompletedProcess[str]:
+        assert "--network" not in args
         if args[-1] == "split_first_takes_all.dfy":
             return subprocess.CompletedProcess(args, 4, output)
         return subprocess.CompletedProcess(args, 0, SUCCESS)

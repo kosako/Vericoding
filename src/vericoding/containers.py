@@ -62,7 +62,7 @@ def _cleanup_after_timeout(name: str) -> str:
 
 
 def run(
-    image: str, source: Path, *args: str, env: tuple[str, ...] = ()
+    image: str, source: Path, *args: str, env: tuple[str, ...] = (), offline: bool = False
 ) -> subprocess.CompletedProcess[str] | str:
     """完了したら終了コードと出力を、時間切れなら後片付けの結果を返す。"""
     name = f"vericoding-{uuid4().hex}"
@@ -80,6 +80,7 @@ def run(
             name,
             "--mount",
             f"type=bind,source={source},target=/work,readonly",
+            *(("--network", "none") if offline else ()),
             *(arg for value in env for arg in ("--env", value)),
             image,
             *args,

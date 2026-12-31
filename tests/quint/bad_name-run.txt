@@ -1,0 +1,8 @@
+
+ Error [QNT404]: Name 'stok' not found
+
+  at /work/bad_name.qnt:51:37
+  51:   invariant stock_is_not_negative = stok >= 0
+                                          ^^^^
+
+error: parsing failed

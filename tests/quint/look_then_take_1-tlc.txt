@@ -1,0 +1,32 @@
+Error: Invariant q_inv is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ look_then_take_1_look_then_take_stock = 1
+/\ look_then_take_1_look_then_take_hands = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_1_look_then_take_seen = [akira |-> 0, izumi |-> 0]
+
+State 2: <look_then_take_1_look_then_take_look("izumi") line 55, col 3 to line 69, col 46 of module look_then_take_1>
+/\ look_then_take_1_look_then_take_stock = 1
+/\ look_then_take_1_look_then_take_hands = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_1_look_then_take_seen = [akira |-> 0, izumi |-> 1]
+
+State 3: <look_then_take_1_look_then_take_look("akira") line 55, col 3 to line 69, col 46 of module look_then_take_1>
+/\ look_then_take_1_look_then_take_stock = 1
+/\ look_then_take_1_look_then_take_hands = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_1_look_then_take_seen = [akira |-> 1, izumi |-> 1]
+
+State 4: <look_then_take_1_look_then_take_take("akira") line 75, col 3 to line 104, col 7 of module look_then_take_1>
+/\ look_then_take_1_look_then_take_stock = 0
+/\ look_then_take_1_look_then_take_hands = [akira |-> 1, izumi |-> 0]
+/\ look_then_take_1_look_then_take_seen = [akira |-> 0, izumi |-> 1]
+
+State 5: <look_then_take_1_look_then_take_take("izumi") line 75, col 3 to line 104, col 7 of module look_then_take_1>
+/\ look_then_take_1_look_then_take_stock = -1
+/\ look_then_take_1_look_then_take_hands = [akira |-> 1, izumi |-> 1]
+/\ look_then_take_1_look_then_take_seen = [akira |-> 0, izumi |-> 0]
+
+15 states generated, 9 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 5.
+
+[violation] Found an issue (510ms).
+error: found a counterexample

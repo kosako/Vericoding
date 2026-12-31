@@ -1,0 +1,32 @@
+Error: Invariant q_inv is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ write_back_19_write_back_hands = [akira |-> 0, izumi |-> 0]
+/\ write_back_19_write_back_seen = [akira |-> 0, izumi |-> 0]
+/\ write_back_19_write_back_stock = 19
+
+State 2: <write_back_19_write_back_look("izumi") line 53, col 3 to line 61, col 72 of module write_back_19>
+/\ write_back_19_write_back_hands = [akira |-> 0, izumi |-> 0]
+/\ write_back_19_write_back_seen = [akira |-> 0, izumi |-> 19]
+/\ write_back_19_write_back_stock = 19
+
+State 3: <write_back_19_write_back_look("akira") line 53, col 3 to line 61, col 72 of module write_back_19>
+/\ write_back_19_write_back_hands = [akira |-> 0, izumi |-> 0]
+/\ write_back_19_write_back_seen = [akira |-> 19, izumi |-> 19]
+/\ write_back_19_write_back_stock = 19
+
+State 4: <write_back_19_write_back_take("akira") line 67, col 3 to line 91, col 7 of module write_back_19>
+/\ write_back_19_write_back_hands = [akira |-> 1, izumi |-> 0]
+/\ write_back_19_write_back_seen = [akira |-> 0, izumi |-> 19]
+/\ write_back_19_write_back_stock = 18
+
+State 5: <write_back_19_write_back_take("izumi") line 67, col 3 to line 91, col 7 of module write_back_19>
+/\ write_back_19_write_back_hands = [akira |-> 1, izumi |-> 1]
+/\ write_back_19_write_back_seen = [akira |-> 0, izumi |-> 0]
+/\ write_back_19_write_back_stock = 18
+
+29 states generated, 24 distinct states found, 8 states left on queue.
+The depth of the complete state graph search is 6.
+
+[violation] Found an issue (436ms).
+error: found a counterexample

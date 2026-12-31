@@ -1,0 +1,40 @@
+State 0: Checking 2 state invariants                              I@12:25:20.865
+The outcome is: Error                                             I@12:25:21.188
+[State 0]
+{
+  write_back_19::write_back::hands: Map("akira" -> 0, "izumi" -> 0),
+  write_back_19::write_back::seen: Map("akira" -> 0, "izumi" -> 0),
+  write_back_19::write_back::stock: 19
+}
+
+[State 1]
+{
+  write_back_19::write_back::hands: Map("akira" -> 0, "izumi" -> 0),
+  write_back_19::write_back::seen: Map("akira" -> 0, "izumi" -> 19),
+  write_back_19::write_back::stock: 19
+}
+
+[State 2]
+{
+  write_back_19::write_back::hands: Map("akira" -> 0, "izumi" -> 0),
+  write_back_19::write_back::seen: Map("akira" -> 19, "izumi" -> 19),
+  write_back_19::write_back::stock: 19
+}
+
+[State 3]
+{
+  write_back_19::write_back::hands: Map("akira" -> 1, "izumi" -> 0),
+  write_back_19::write_back::seen: Map("akira" -> 0, "izumi" -> 19),
+  write_back_19::write_back::stock: 18
+}
+
+[State 4]
+{
+  write_back_19::write_back::hands: Map("akira" -> 1, "izumi" -> 1),
+  write_back_19::write_back::seen: Map("akira" -> 0, "izumi" -> 0),
+  write_back_19::write_back::stock: 18
+}
+
+[violation] Found an issue (3162ms).
+  ❌ cards_add_up
+error: found a counterexample

@@ -1,0 +1,11 @@
+
+ Error [QNT000]: Couldn't unify int and str
+Trying to unify int and str
+Trying to unify (int, int) => bool and (int, str) => _t17
+
+
+  at /work/bad_type.qnt:51:37
+  51:   invariant stock_is_not_negative = stock >= "0"
+                                          ^^^^^^^^^^^^
+
+error: typechecking failed

@@ -1,0 +1,212 @@
+Error: Invariant q_inv is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 19
+
+State 2: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 19, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 19
+
+State 3: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 1, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 18
+
+State 4: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 1, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 18, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 18
+
+State 5: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 2, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 17
+
+State 6: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 2, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 17, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 17
+
+State 7: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 3, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 16
+
+State 8: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 3, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 16, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 16
+
+State 9: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 4, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 15
+
+State 10: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 4, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 15, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 15
+
+State 11: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 5, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 14
+
+State 12: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 5, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 14, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 14
+
+State 13: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 6, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 13
+
+State 14: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 6, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 13, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 13
+
+State 15: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 7, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 12
+
+State 16: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 7, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 12, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 12
+
+State 17: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 8, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = 11
+
+State 18: <look_then_take_19_look_then_take_look("izumi") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 8, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 11
+
+State 19: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 8, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 11, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 11
+
+State 20: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 9, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 10
+
+State 21: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 9, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 10, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 10
+
+State 22: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 10, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 9
+
+State 23: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 10, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 9, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 9
+
+State 24: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 11, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 8
+
+State 25: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 11, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 8, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 8
+
+State 26: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 12, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 7
+
+State 27: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 12, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 7, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 7
+
+State 28: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 13, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 6
+
+State 29: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 13, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 6, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 6
+
+State 30: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 14, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 5
+
+State 31: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 14, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 5, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 5
+
+State 32: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 15, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 4
+
+State 33: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 15, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 4, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 4
+
+State 34: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 16, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 3
+
+State 35: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 16, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 3, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 3
+
+State 36: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 17, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 2
+
+State 37: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 17, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 2, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 2
+
+State 38: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 18, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 1
+
+State 39: <look_then_take_19_look_then_take_look("akira") line 56, col 3 to line 70, col 47 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 18, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 1, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 1
+
+State 40: <look_then_take_19_look_then_take_take("akira") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 19, izumi |-> 0]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 11]
+/\ look_then_take_19_look_then_take_stock = 0
+
+State 41: <look_then_take_19_look_then_take_take("izumi") line 76, col 3 to line 105, col 7 of module look_then_take_19>
+/\ look_then_take_19_look_then_take_hands = [akira |-> 19, izumi |-> 1]
+/\ look_then_take_19_look_then_take_seen = [akira |-> 0, izumi |-> 0]
+/\ look_then_take_19_look_then_take_stock = -1
+
+10468 states generated, 5614 distinct states found, 377 states left on queue.
+The depth of the complete state graph search is 41.
+
+[violation] Found an issue (612ms).
+error: found a counterexample

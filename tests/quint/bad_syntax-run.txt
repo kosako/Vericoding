@@ -1,0 +1,22 @@
+
+ Error [QNT000]: extraneous input '(' expecting {'}', 'const', 'var', 'assume', 'val', 'pure', 'type', 'def', 'action', 'run', 'temporal', 'nondet', 'import', 'export', 'invariant', 'observation', DOCCOMMENT}
+
+  at /work/bad_syntax.qnt:30:14
+  30:   action take(person) = all {
+                   ^
+
+
+ Error [QNT000]: extraneous input 'action' expecting {'module', DOCCOMMENT}
+
+  at /work/bad_syntax.qnt:38:3
+  38:   action rest = all {
+        ^^^^^^
+
+
+ Error [QNT000]: extraneous input 'observation' expecting {'module', DOCCOMMENT}
+
+  at /work/bad_syntax.qnt:55:3
+  55:   observation all_cards_taken = stock == 0
+        ^^^^^^^^^^^
+
+error: parsing failed

@@ -1,0 +1,16 @@
+State 0: Checking 2 state invariants                              I@12:25:31.818
+The outcome is: Deadlock                                          I@12:25:31.894
+[State 0]
+{
+  take_at_once_1::take_at_once::hands: Map("akira" -> 0, "izumi" -> 0),
+  take_at_once_1::take_at_once::stock: 1
+}
+
+[State 1]
+{
+  take_at_once_1::take_at_once::hands: Map("akira" -> 0, "izumi" -> 1),
+  take_at_once_1::take_at_once::stock: 0
+}
+
+[violation] Found an issue (2811ms).
+error: reached a deadlock
