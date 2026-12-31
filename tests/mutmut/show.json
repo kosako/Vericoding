@@ -1,0 +1,305 @@
+{
+  "vericoding.split_bill.correct.x_split_bill__mutmut_1": [
+    "# vericoding.split_bill.correct.x_split_bill__mutmut_1: killed",
+    "--- src/vericoding/split_bill/correct.py",
+    "+++ src/vericoding/split_bill/correct.py",
+    "@@ -1,3 +1,3 @@",
+    " def split_bill(total: int, people: int) -> list[int]:",
+    "-    base, remainder = divmod(total, people)",
+    "+    base, remainder = None",
+    "     return [base + 1] * remainder + [base] * (people - remainder)"
+  ],
+  "vericoding.split_bill.correct.x_split_bill__mutmut_2": [
+    "# vericoding.split_bill.correct.x_split_bill__mutmut_2: killed",
+    "--- src/vericoding/split_bill/correct.py",
+    "+++ src/vericoding/split_bill/correct.py",
+    "@@ -1,3 +1,3 @@",
+    " def split_bill(total: int, people: int) -> list[int]:",
+    "-    base, remainder = divmod(total, people)",
+    "+    base, remainder = divmod(None, people)",
+    "     return [base + 1] * remainder + [base] * (people - remainder)"
+  ],
+  "vericoding.split_bill.correct.x_split_bill__mutmut_3": [
+    "# vericoding.split_bill.correct.x_split_bill__mutmut_3: killed",
+    "--- src/vericoding/split_bill/correct.py",
+    "+++ src/vericoding/split_bill/correct.py",
+    "@@ -1,3 +1,3 @@",
+    " def split_bill(total: int, people: int) -> list[int]:",
+    "-    base, remainder = divmod(total, people)",
+    "+    base, remainder = divmod(total, None)",
+    "     return [base + 1] * remainder + [base] * (people - remainder)"
+  ],
+  "vericoding.split_bill.correct.x_split_bill__mutmut_4": [
+    "# vericoding.split_bill.correct.x_split_bill__mutmut_4: killed",
+    "--- src/vericoding/split_bill/correct.py",
+    "+++ src/vericoding/split_bill/correct.py",
+    "@@ -1,3 +1,3 @@",
+    " def split_bill(total: int, people: int) -> list[int]:",
+    "-    base, remainder = divmod(total, people)",
+    "+    base, remainder = divmod(people)",
+    "     return [base + 1] * remainder + [base] * (people - remainder)"
+  ],
+  "vericoding.split_bill.correct.x_split_bill__mutmut_5": [
+    "# vericoding.split_bill.correct.x_split_bill__mutmut_5: killed",
+    "--- src/vericoding/split_bill/correct.py",
+    "+++ src/vericoding/split_bill/correct.py",
+    "@@ -1,3 +1,3 @@",
+    " def split_bill(total: int, people: int) -> list[int]:",
+    "-    base, remainder = divmod(total, people)",
+    "+    base, remainder = divmod(total, )",
+    "     return [base + 1] * remainder + [base] * (people - remainder)"
+  ],
+  "vericoding.split_bill.correct.x_split_bill__mutmut_6": [
+    "# vericoding.split_bill.correct.x_split_bill__mutmut_6: killed",
+    "--- src/vericoding/split_bill/correct.py",
+    "+++ src/vericoding/split_bill/correct.py",
+    "@@ -1,3 +1,3 @@",
+    " def split_bill(total: int, people: int) -> list[int]:",
+    "     base, remainder = divmod(total, people)",
+    "-    return [base + 1] * remainder + [base] * (people - remainder)",
+    "+    return [base + 1] * remainder - [base] * (people - remainder)"
+  ],
+  "vericoding.split_bill.correct.x_split_bill__mutmut_7": [
+    "# vericoding.split_bill.correct.x_split_bill__mutmut_7: killed",
+    "--- src/vericoding/split_bill/correct.py",
+    "+++ src/vericoding/split_bill/correct.py",
+    "@@ -1,3 +1,3 @@",
+    " def split_bill(total: int, people: int) -> list[int]:",
+    "     base, remainder = divmod(total, people)",
+    "-    return [base + 1] * remainder + [base] * (people - remainder)",
+    "+    return [base + 1] / remainder + [base] * (people - remainder)"
+  ],
+  "vericoding.split_bill.correct.x_split_bill__mutmut_8": [
+    "# vericoding.split_bill.correct.x_split_bill__mutmut_8: survived",
+    "--- src/vericoding/split_bill/correct.py",
+    "+++ src/vericoding/split_bill/correct.py",
+    "@@ -1,3 +1,3 @@",
+    " def split_bill(total: int, people: int) -> list[int]:",
+    "     base, remainder = divmod(total, people)",
+    "-    return [base + 1] * remainder + [base] * (people - remainder)",
+    "+    return [base - 1] * remainder + [base] * (people - remainder)"
+  ],
+  "vericoding.split_bill.correct.x_split_bill__mutmut_9": [
+    "# vericoding.split_bill.correct.x_split_bill__mutmut_9: survived",
+    "--- src/vericoding/split_bill/correct.py",
+    "+++ src/vericoding/split_bill/correct.py",
+    "@@ -1,3 +1,3 @@",
+    " def split_bill(total: int, people: int) -> list[int]:",
+    "     base, remainder = divmod(total, people)",
+    "-    return [base + 1] * remainder + [base] * (people - remainder)",
+    "+    return [base + 2] * remainder + [base] * (people - remainder)"
+  ],
+  "vericoding.split_bill.correct.x_split_bill__mutmut_10": [
+    "# vericoding.split_bill.correct.x_split_bill__mutmut_10: killed",
+    "--- src/vericoding/split_bill/correct.py",
+    "+++ src/vericoding/split_bill/correct.py",
+    "@@ -1,3 +1,3 @@",
+    " def split_bill(total: int, people: int) -> list[int]:",
+    "     base, remainder = divmod(total, people)",
+    "-    return [base + 1] * remainder + [base] * (people - remainder)",
+    "+    return [base + 1] * remainder + [base] / (people - remainder)"
+  ],
+  "vericoding.split_bill.correct.x_split_bill__mutmut_11": [
+    "# vericoding.split_bill.correct.x_split_bill__mutmut_11: survived",
+    "--- src/vericoding/split_bill/correct.py",
+    "+++ src/vericoding/split_bill/correct.py",
+    "@@ -1,3 +1,3 @@",
+    " def split_bill(total: int, people: int) -> list[int]:",
+    "     base, remainder = divmod(total, people)",
+    "-    return [base + 1] * remainder + [base] * (people - remainder)",
+    "+    return [base + 1] * remainder + [base] * (people + remainder)"
+  ],
+  "vericoding.split_bill.properties.x_has_one_share_per_person__mutmut_1": [
+    "# vericoding.split_bill.properties.x_has_one_share_per_person__mutmut_1: killed",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def has_one_share_per_person(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"要素の数が、人数と同じである。\"\"\"",
+    "-    return len(shares) == people",
+    "+    return len(shares) != people"
+  ],
+  "vericoding.split_bill.properties.x_adds_up_to_total__mutmut_1": [
+    "# vericoding.split_bill.properties.x_adds_up_to_total__mutmut_1: killed",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def adds_up_to_total(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"全員の支払いを足すと、合計の金額に一致する。\"\"\"",
+    "-    return sum(shares) == total",
+    "+    return sum(None) == total"
+  ],
+  "vericoding.split_bill.properties.x_adds_up_to_total__mutmut_2": [
+    "# vericoding.split_bill.properties.x_adds_up_to_total__mutmut_2: killed",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def adds_up_to_total(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"全員の支払いを足すと、合計の金額に一致する。\"\"\"",
+    "-    return sum(shares) == total",
+    "+    return sum(shares) != total"
+  ],
+  "vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_1": [
+    "# vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_1: killed",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def differs_by_at_most_one_yen(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"支払いの差は、最大でも 1 円である。\"\"\"",
+    "-    return max(shares, default=0) - min(shares, default=0) <= 1",
+    "+    return max(shares, default=0) + min(shares, default=0) <= 1"
+  ],
+  "vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_2": [
+    "# vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_2: killed",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def differs_by_at_most_one_yen(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"支払いの差は、最大でも 1 円である。\"\"\"",
+    "-    return max(shares, default=0) - min(shares, default=0) <= 1",
+    "+    return max(None, default=0) - min(shares, default=0) <= 1"
+  ],
+  "vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_3": [
+    "# vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_3: survived",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def differs_by_at_most_one_yen(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"支払いの差は、最大でも 1 円である。\"\"\"",
+    "-    return max(shares, default=0) - min(shares, default=0) <= 1",
+    "+    return max(shares, default=None) - min(shares, default=0) <= 1"
+  ],
+  "vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_4": [
+    "# vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_4: killed",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def differs_by_at_most_one_yen(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"支払いの差は、最大でも 1 円である。\"\"\"",
+    "-    return max(shares, default=0) - min(shares, default=0) <= 1",
+    "+    return max(default=0) - min(shares, default=0) <= 1"
+  ],
+  "vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_5": [
+    "# vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_5: survived",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def differs_by_at_most_one_yen(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"支払いの差は、最大でも 1 円である。\"\"\"",
+    "-    return max(shares, default=0) - min(shares, default=0) <= 1",
+    "+    return max(shares, ) - min(shares, default=0) <= 1"
+  ],
+  "vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_6": [
+    "# vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_6: survived",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def differs_by_at_most_one_yen(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"支払いの差は、最大でも 1 円である。\"\"\"",
+    "-    return max(shares, default=0) - min(shares, default=0) <= 1",
+    "+    return max(shares, default=1) - min(shares, default=0) <= 1"
+  ],
+  "vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_7": [
+    "# vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_7: killed",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def differs_by_at_most_one_yen(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"支払いの差は、最大でも 1 円である。\"\"\"",
+    "-    return max(shares, default=0) - min(shares, default=0) <= 1",
+    "+    return max(shares, default=0) - min(None, default=0) <= 1"
+  ],
+  "vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_8": [
+    "# vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_8: survived",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def differs_by_at_most_one_yen(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"支払いの差は、最大でも 1 円である。\"\"\"",
+    "-    return max(shares, default=0) - min(shares, default=0) <= 1",
+    "+    return max(shares, default=0) - min(shares, default=None) <= 1"
+  ],
+  "vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_9": [
+    "# vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_9: killed",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def differs_by_at_most_one_yen(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"支払いの差は、最大でも 1 円である。\"\"\"",
+    "-    return max(shares, default=0) - min(shares, default=0) <= 1",
+    "+    return max(shares, default=0) - min(default=0) <= 1"
+  ],
+  "vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_10": [
+    "# vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_10: survived",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def differs_by_at_most_one_yen(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"支払いの差は、最大でも 1 円である。\"\"\"",
+    "-    return max(shares, default=0) - min(shares, default=0) <= 1",
+    "+    return max(shares, default=0) - min(shares, ) <= 1"
+  ],
+  "vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_11": [
+    "# vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_11: survived",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def differs_by_at_most_one_yen(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"支払いの差は、最大でも 1 円である。\"\"\"",
+    "-    return max(shares, default=0) - min(shares, default=0) <= 1",
+    "+    return max(shares, default=0) - min(shares, default=1) <= 1"
+  ],
+  "vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_12": [
+    "# vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_12: survived",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def differs_by_at_most_one_yen(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"支払いの差は、最大でも 1 円である。\"\"\"",
+    "-    return max(shares, default=0) - min(shares, default=0) <= 1",
+    "+    return max(shares, default=0) - min(shares, default=0) < 1"
+  ],
+  "vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_13": [
+    "# vericoding.split_bill.properties.x_differs_by_at_most_one_yen__mutmut_13: survived",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -1,3 +1,3 @@",
+    " def differs_by_at_most_one_yen(total: int, people: int, shares: list[int]) -> bool:",
+    "     \"\"\"支払いの差は、最大でも 1 円である。\"\"\"",
+    "-    return max(shares, default=0) - min(shares, default=0) <= 1",
+    "+    return max(shares, default=0) - min(shares, default=0) <= 2"
+  ],
+  "vericoding.split_bill.properties.x_earlier_never_pays_less__mutmut_1": [
+    "# vericoding.split_bill.properties.x_earlier_never_pays_less__mutmut_1: killed",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -3,4 +3,4 @@",
+    " ",
+    "     ほかの 3 つと合わせると「余りは先頭から 1 円ずつ持つ」と同じ意味になる。",
+    "     \"\"\"",
+    "-    return all(earlier >= later for earlier, later in pairwise(shares))",
+    "+    return all(None)"
+  ],
+  "vericoding.split_bill.properties.x_earlier_never_pays_less__mutmut_2": [
+    "# vericoding.split_bill.properties.x_earlier_never_pays_less__mutmut_2: killed",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -3,4 +3,4 @@",
+    " ",
+    "     ほかの 3 つと合わせると「余りは先頭から 1 円ずつ持つ」と同じ意味になる。",
+    "     \"\"\"",
+    "-    return all(earlier >= later for earlier, later in pairwise(shares))",
+    "+    return all(earlier > later for earlier, later in pairwise(shares))"
+  ],
+  "vericoding.split_bill.properties.x_earlier_never_pays_less__mutmut_3": [
+    "# vericoding.split_bill.properties.x_earlier_never_pays_less__mutmut_3: killed",
+    "--- src/vericoding/split_bill/properties.py",
+    "+++ src/vericoding/split_bill/properties.py",
+    "@@ -3,4 +3,4 @@",
+    " ",
+    "     ほかの 3 つと合わせると「余りは先頭から 1 円ずつ持つ」と同じ意味になる。",
+    "     \"\"\"",
+    "-    return all(earlier >= later for earlier, later in pairwise(shares))",
+    "+    return all(earlier >= later for earlier, later in pairwise(None))"
+  ]
+}
