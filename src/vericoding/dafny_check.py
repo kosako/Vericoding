@@ -55,6 +55,10 @@ EXPECTED = {
     "card_bank/one_answer.dfy": Expectation(),
     "card_bank/one_answer_two_promises.dfy": Expectation("ensures a == b"),
     "card_bank/play.dfy": Expectation(),
+    "card_bank/play_skip.dfy": Expectation(),
+    "card_bank/play_skip_with_move.dfy": Expectation(
+        "ensures forall i :: 0 <= i < |t.hands| ==> after.hands[i] == t.hands[i] + Gain(t, move, i)"
+    ),
     "card_bank/play_give_too_much.dfy": Expectation(
         "ensures forall i :: 0 <= i < |after.hands| ==> after.hands[i] >= 0"
     ),
