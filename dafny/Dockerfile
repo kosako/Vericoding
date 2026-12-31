@@ -5,6 +5,7 @@ ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 
 # x86_64 の分岐は未確認。
 # Dafny の公式配布には ARM の Linux 向けが無いので、Z3 は PyPI の部品から取り出す。
+# 展開には .NET の Unzip を使う。apt で入れると、作る時期によって版が変わる。
 RUN set -eu; \
     case "$(uname -m)" in \
       aarch64) \
@@ -15,14 +16,16 @@ RUN set -eu; \
         sha=dc8e48fa2855f6f7fa5fda450a5f7f042651f447835e5a2db531960658eb012d ;; \
       *) echo "対応していない CPU: $(uname -m)" >&2; exit 1 ;; \
     esac; \
-    apt-get update; \
-    apt-get install -y --no-install-recommends unzip; \
-    rm -rf /var/lib/apt/lists/*; \
     curl -fsSL -o /tmp/z3.whl "$url"; \
     echo "$sha  /tmp/z3.whl" | sha256sum -c -; \
-    unzip -q -j /tmp/z3.whl '*/data/bin/z3' -d /usr/local/bin; \
+    printf '%s\n' \
+      '<Project><Target Name="Build">' \
+      '  <Unzip SourceFiles="/tmp/z3.whl" DestinationFolder="/tmp/z3" />' \
+      '</Target></Project>' > /tmp/unzip.proj; \
+    dotnet msbuild /tmp/unzip.proj; \
+    mv /tmp/z3/*/data/bin/z3 /usr/local/bin/z3; \
     chmod 755 /usr/local/bin/z3; \
-    rm /tmp/z3.whl; \
+    rm -r /tmp/z3.whl /tmp/z3 /tmp/unzip.proj; \
     z3 --version
 
 RUN set -eu; \

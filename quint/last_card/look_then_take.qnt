@@ -51,7 +51,8 @@ module look_then_take {
   invariant stock_is_not_negative = stock >= 0
   invariant cards_add_up = stock + hands.get("akira") + hands.get("izumi") == CARDS
 
-  /// 最後の 1 枚まで取れる。何もできない設計が合格しないように調べる。
+  /// 山が空になる手順があるかを見る。何もできない設計を見分けるためのもので、
+  /// 必ず空になることや、全員が取り終えることは示さない。
   observation all_cards_taken = stock == 0
 }
 
