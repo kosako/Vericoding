@@ -60,7 +60,7 @@ Dafny program verifier finished with 0 verified, 1 error
     ],
 )
 def test_success_requires_verification(code: int, output: str, ok: bool) -> None:
-    name = "split.dfy"
+    name = "split_bill/split.dfy"
     assert check.matches(check.EXAMPLES / name, check.EXPECTED[name], code, output) is ok
 
 
@@ -83,7 +83,7 @@ def test_success_requires_verification(code: int, output: str, ok: bool) -> None
     ],
 )
 def test_only_the_expected_postcondition(code: int, output: str, ok: bool) -> None:
-    name = "split_first_takes_all.dfy"
+    name = "split_bill/split_first_takes_all.dfy"
     assert check.matches(check.EXAMPLES / name, check.EXPECTED[name], code, output) is ok
 
 
@@ -102,15 +102,15 @@ split_with_count.dfy(10,17): Related location: this is the postcondition that co
 
 Dafny program verifier finished with 2 verified, 1 error
 """
-    name = "split_with_count.dfy"
+    name = "split_bill/split_with_count.dfy"
     path, expected = check.EXAMPLES / name, check.EXPECTED[name]
     assert check.matches(path, expected, 4, output)
     assert not check.matches(path, expected, 4, output.replace("(10,17)", "(11,20)"))
 
 
 def test_uses_current_source_including_continuation(tmp_path: Path) -> None:
-    name = "split_first_takes_all.dfy"
-    path = tmp_path / name
+    name = "split_bill/split_first_takes_all.dfy"
+    path = tmp_path / Path(name).name
     source = (check.EXAMPLES / name).read_text(encoding="utf-8")
     path.write_text("// extra line\n" + source, encoding="utf-8")
     shifted = GAP.replace("(16,0)", "(17,0)").replace("(14,10)", "(15,10)")
@@ -120,25 +120,90 @@ def test_uses_current_source_including_continuation(tmp_path: Path) -> None:
 
 
 def test_division_by_zero_needs_both_message_and_statement() -> None:
-    name = "divide_allow_zero_people.dfy"
+    name = "split_bill/divide_allow_zero_people.dfy"
     path, expected = check.EXAMPLES / name, check.EXPECTED[name]
     assert check.matches(path, expected, 4, ZERO)
     assert not check.matches(path, expected, 4, ZERO.replace("(7,17)", "(8,16)"))
     assert not check.matches(path, expected, 4, ZERO.replace("possible division by zero", "syntax"))
 
 
-@pytest.mark.parametrize("extra", [True, False])
-def test_inventory_must_match(tmp_path: Path, extra: bool, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_card_bank_shortage_points_to_second_line() -> None:
+    output = """deal_first_come.dfy(23,0): Error: a postcondition could not be proved \
+on this return path
+   |
+23 | {
+   | ^
+
+deal_first_come.dfy(22,4): Related location: this is the postcondition that could not be proved
+   |
+22 |     forall i :: 0 <= i < |got| ==> got[i] == 0
+   |     ^^^^^^
+
+
+Dafny program verifier finished with 3 verified, 1 error
+"""
+    name = "card_bank/deal_first_come.dfy"
+    path, expected = check.EXAMPLES / name, check.EXPECTED[name]
+    assert check.matches(path, expected, 4, output)
+    assert not check.matches(path, expected, 4, output.replace("(22,4)", "(21,2)"))
+    assert not check.matches(path, expected, 4, output.replace("(22,4)", "(20,4)"))
+
+
+def test_card_bank_failure_in_caller_not_included_file() -> None:
+    output = """play_missing_promise.dfy(31,0): Error: a postcondition could not be proved \
+on this return path
+   |
+31 | {
+   | ^
+
+play_missing_promise.dfy(29,21): Related location: this is the postcondition \
+that could not be proved
+   |
+29 |   ensures after.bank >= 0
+   |                      ^^
+
+
+Dafny program verifier finished with 7 verified, 1 error
+"""
+    name = "card_bank/play_missing_promise.dfy"
+    path, expected = check.EXAMPLES / name, check.EXPECTED[name]
+    assert check.matches(path, expected, 4, output)
+    included = output.replace("play_missing_promise.dfy(29", "deal_missing_promise.dfy(29")
+    assert not check.matches(path, expected, 4, included)
+
+
+@pytest.mark.parametrize(
+    ("name", "extra"),
+    [
+        ("split_bill/split.dfy", False),
+        ("card_bank/deal.dfy", False),
+        ("split_bill/deal.dfy", True),
+        ("card_bank/split.dfy", True),
+        ("other/deal.dfy", True),
+        ("extra.dfy", True),
+    ],
+)
+def test_inventory_must_match(
+    tmp_path: Path,
+    name: str,
+    extra: bool,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
     monkeypatch.setattr(check, "EXAMPLES", tmp_path)
     for filename in check.EXPECTED:
+        (tmp_path / filename).parent.mkdir(exist_ok=True)
         (tmp_path / filename).touch()
+    path = tmp_path / name
     if extra:
-        (tmp_path / "extra.dfy").touch()
+        path.parent.mkdir(exist_ok=True)
+        path.touch()
     else:
-        (tmp_path / "split.dfy").unlink()
+        path.unlink()
     with patch.object(check, "container") as run:
         assert check.main() != 0
         run.assert_not_called()
+    assert name in capsys.readouterr().err
 
 
 @pytest.mark.parametrize(
@@ -168,7 +233,7 @@ def test_timeout_cleans_up_the_named_container() -> None:
             subprocess.CompletedProcess([], 0),
             subprocess.CompletedProcess([], 0),
         ]
-        assert check.verify("split_all_equal.dfy") == "時間切れ"
+        assert check.verify("split_bill/split_all_equal.dfy") == "時間切れ"
     start, stop, delete = run.call_args_list
     argv = start.args[0]
     assert argv[:9] == [
@@ -187,7 +252,7 @@ def test_timeout_cleans_up_the_named_container() -> None:
     name = argv[argv.index("--name") + 1]
     assert name and stop.args[0] == ["container", "stop", name]
     assert delete.args[0] == ["container", "delete", "--force", name]
-    assert f"type=bind,source={check.EXAMPLES},target=/work,readonly" in argv
+    assert f"type=bind,source={check.EXAMPLES / 'split_bill'},target=/work,readonly" in argv
     assert argv[-6:] == [
         "vericoding-dafny:4.11.0",
         "verify",
@@ -229,7 +294,7 @@ def test_timeout_checks_removal_after_delete_fails(
         patch("time.sleep") as sleep,
     ):
         uuid.return_value.hex = "test"
-        reason = check.verify("split.dfy")
+        reason = check.verify("split_bill/split.dfy")
 
     assert reason is not None and reason.startswith("時間切れ")
     if warning is None:
@@ -244,10 +309,15 @@ def test_timeout_checks_removal_after_delete_fails(
 
 @pytest.mark.parametrize(("output", "code"), [(GAP, 0), (TIMEOUT, 1)])
 def test_main_checks_every_file_and_reports_any_mismatch(
-    output: str, code: int, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    output: str,
+    code: int,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
-    names = {"split.dfy", "split_first_takes_all.dfy"}
+    names = {"split_bill/split.dfy", "split_bill/split_first_takes_all.dfy", "card_bank/deal.dfy"}
     for name in names:
+        (tmp_path / name).parent.mkdir(exist_ok=True)
         (tmp_path / name).write_bytes((check.EXAMPLES / name).read_bytes())
     monkeypatch.setattr(check, "EXPECTED", {name: check.EXPECTED[name] for name in names})
     monkeypatch.setattr(check, "EXAMPLES", tmp_path)
@@ -262,4 +332,15 @@ def test_main_checks_every_file_and_reports_any_mismatch(
         patch.object(check, "container", side_effect=invoke) as run,
     ):
         assert check.main() == code
-        assert {call.args[-1] for call in run.call_args_list} == names
+        assert {
+            (call.args[call.args.index("--mount") + 1], call.args[-1])
+            for call in run.call_args_list
+        } == {
+            (f"type=bind,source={path.parent},target=/work,readonly", path.name)
+            for path in tmp_path.rglob("*.dfy")
+        }
+    captured = capsys.readouterr()
+    assert "OK card_bank/deal.dfy" in captured.out
+    assert "OK split_bill/split.dfy" in captured.out
+    if code:
+        assert "NG split_bill/split_first_takes_all.dfy" in captured.err

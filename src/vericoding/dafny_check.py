@@ -1,4 +1,4 @@
-"""割り勘の各例について、Dafny が検査した結果を実測値と照合する。"""
+"""割り勘とカードの各例について、Dafny が検査した結果を実測値と照合する。"""
 
 import re
 import subprocess
@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from uuid import uuid4
 
-EXAMPLES = Path(__file__).resolve().parents[2] / "dafny" / "split_bill"
+EXAMPLES = Path(__file__).resolve().parents[2] / "dafny"
 IMAGE = "vericoding-dafny:4.11.0"
 ISOLATE = ("--isolate-assertions", "--verification-time-limit", "10")
 
@@ -24,25 +24,44 @@ class Expectation:
 DIVISION = "share := total / people;"
 PAIR = "ensures forall i, j :: 0 <= i < j < |pays| ==> "
 EXPECTED = {
-    "divide.dfy": Expectation(),
-    "divide_discard_remainder.dfy": Expectation("ensures total == share * people + rest"),
-    "divide_allow_zero_people.dfy": Expectation(DIVISION),
-    "divide_unbounded_remainder.dfy": Expectation(),
-    "divide_bounded_remainder.dfy": Expectation("ensures rest < people"),
-    "split.dfy": Expectation(),
-    "split_first_takes_all.dfy": Expectation(PAIR + "pays[i] <= pays[j] + 1"),
-    "split_without_sum_invariant.dfy": Expectation("ensures Sum(pays) == total"),
-    "split_all_equal.dfy": Expectation(PAIR + "pays[i] == pays[j]", ISOLATE),
-    "split_equal_impossible.dfy": Expectation(),
-    "split_equal_when_divisible.dfy": Expectation(),
-    "split_without_count.dfy": Expectation(),
-    "split_with_count.dfy": Expectation("ensures |pays| == people"),
-    "split_everyone_pays.dfy": Expectation(
+    "split_bill/divide.dfy": Expectation(),
+    "split_bill/divide_discard_remainder.dfy": Expectation(
+        "ensures total == share * people + rest"
+    ),
+    "split_bill/divide_allow_zero_people.dfy": Expectation(DIVISION),
+    "split_bill/divide_unbounded_remainder.dfy": Expectation(),
+    "split_bill/divide_bounded_remainder.dfy": Expectation("ensures rest < people"),
+    "split_bill/split.dfy": Expectation(),
+    "split_bill/split_first_takes_all.dfy": Expectation(PAIR + "pays[i] <= pays[j] + 1"),
+    "split_bill/split_without_sum_invariant.dfy": Expectation("ensures Sum(pays) == total"),
+    "split_bill/split_all_equal.dfy": Expectation(PAIR + "pays[i] == pays[j]", ISOLATE),
+    "split_bill/split_equal_impossible.dfy": Expectation(),
+    "split_bill/split_equal_when_divisible.dfy": Expectation(),
+    "split_bill/split_without_count.dfy": Expectation(),
+    "split_bill/split_with_count.dfy": Expectation("ensures |pays| == people"),
+    "split_bill/split_everyone_pays.dfy": Expectation(
         "ensures forall i :: 0 <= i < |pays| ==> pays[i] >= 1", ISOLATE
     ),
-    "split_enough_money.dfy": Expectation(),
-    "split_from_last.dfy": Expectation(),
-    "split_capped.dfy": Expectation("ensures |pays| == people"),
+    "split_bill/split_enough_money.dfy": Expectation(),
+    "split_bill/split_from_last.dfy": Expectation(),
+    "split_bill/split_capped.dfy": Expectation("ensures |pays| == people"),
+    "card_bank/deal.dfy": Expectation(),
+    "card_bank/deal_over_bank.dfy": Expectation("ensures left >= 0"),
+    "card_bank/deal_first_come.dfy": Expectation("forall i :: 0 <= i < |got| ==> got[i] == 0"),
+    "card_bank/deal_no_exception.dfy": Expectation(
+        "forall i :: OnlyOne(due, i) ==> got[i] == bank"
+    ),
+    "card_bank/deal_two_promises.dfy": Expectation(),
+    "card_bank/deal_missing_promise.dfy": Expectation(),
+    "card_bank/one_answer.dfy": Expectation(),
+    "card_bank/one_answer_two_promises.dfy": Expectation("ensures a == b"),
+    "card_bank/play.dfy": Expectation(),
+    "card_bank/play_give_too_much.dfy": Expectation(
+        "ensures forall i :: 0 <= i < |after.hands| ==> after.hands[i] >= 0"
+    ),
+    "card_bank/play_missing_promise.dfy": Expectation("ensures after.bank >= 0"),
+    "card_bank/play_take.dfy": Expectation(),
+    "card_bank/play_take_unchecked.dfy": Expectation("ensures after.bank >= 0"),
 }
 
 SUMMARY = "Dafny program verifier finished with "
@@ -147,6 +166,7 @@ def _cleanup_after_timeout(name: str) -> str:
 
 def verify(filename: str) -> str | None:
     expected = EXPECTED[filename]
+    path = EXAMPLES / filename
     name = f"vericoding-{uuid4().hex}"
     try:
         result = container(
@@ -161,18 +181,18 @@ def verify(filename: str) -> str | None:
             "--name",
             name,
             "--mount",
-            f"type=bind,source={EXAMPLES},target=/work,readonly",
+            f"type=bind,source={path.parent},target=/work,readonly",
             IMAGE,
             "verify",
             *expected.args,
-            filename,
+            path.name,
             timeout=90,
         )
     except subprocess.TimeoutExpired:
         # run のプロセスを止めてもサービスが管理するコンテナは残り得る。
         return _cleanup_after_timeout(name)
 
-    if matches(EXAMPLES / filename, expected, result.returncode, result.stdout):
+    if matches(path, expected, result.returncode, result.stdout):
         return None
     target = expected.fails_at or "検査に通る"
     return f"期待は「{target}」。終了コード {result.returncode}\n{result.stdout.strip()}"
