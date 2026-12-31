@@ -1,0 +1,4 @@
+/work/vericoding/split_bill/contracts.py:88: info: Confirmed over all paths.
+/work/vericoding/split_bill/contracts.py:89: info: Confirmed over all paths.
+/work/vericoding/split_bill/contracts.py:90: info: Confirmed over all paths.
+/work/vericoding/split_bill/contracts.py:91: info: Confirmed over all paths.

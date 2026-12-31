@@ -1,0 +1,4 @@
+/work/vericoding/split_bill/contracts.py:100: error: false when calling check_capped_at_20_up_to_30(0, 21) (which returns [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+/work/vericoding/split_bill/contracts.py:101: error: false when calling check_capped_at_20_up_to_30(21, 21) (which returns [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
+/work/vericoding/split_bill/contracts.py:102: info: Confirmed over all paths.
+/work/vericoding/split_bill/contracts.py:103: info: Confirmed over all paths.
