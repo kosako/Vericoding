@@ -48,6 +48,7 @@ def test_all_measurements(mismatch: bool, capsys: pytest.CaptureFixture[str]) ->
     def invoke(*args: str, timeout: int) -> subprocess.CompletedProcess[str]:
         assert args[:7] == ("run", "--rm", "--progress", "none", "--memory", "2g", "--cpus")
         assert args[7] == "2" and timeout == 90
+        assert "--network" not in args
         assert args[args.index("--mount") + 1] == (
             f"type=bind,source={Path(__file__).resolve().parents[1] / 'src'},target=/work,readonly"
         )
