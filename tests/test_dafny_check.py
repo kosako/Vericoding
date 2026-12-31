@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 import pytest
 
+from vericoding import containers
 from vericoding import dafny_check as check
 
 # 実測ログのファイル名と位置を、改名と先頭コメントの追加に合わせた。
@@ -200,7 +201,7 @@ def test_inventory_must_match(
         path.touch()
     else:
         path.unlink()
-    with patch.object(check, "container") as run:
+    with patch.object(containers, "container") as run:
         assert check.main() != 0
         run.assert_not_called()
     assert name in capsys.readouterr().err
@@ -220,7 +221,7 @@ def test_inventory_must_match(
 def test_setup_errors(
     responses: list[object], hint: str, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    with patch.object(check, "container", side_effect=responses):
+    with patch.object(containers, "container", side_effect=responses):
         assert check.main() != 0
     (line,) = capsys.readouterr().err.splitlines()
     assert line.endswith(hint)
@@ -289,8 +290,8 @@ def test_timeout_checks_removal_after_delete_fails(
         ),
     ]
     with (
-        patch.object(check, "uuid4") as uuid,
-        patch.object(check, "container", side_effect=responses) as run,
+        patch.object(containers, "uuid4") as uuid,
+        patch.object(containers, "container", side_effect=responses) as run,
         patch("time.sleep") as sleep,
     ):
         uuid.return_value.hex = "test"
@@ -328,8 +329,8 @@ def test_main_checks_every_file_and_reports_any_mismatch(
         return subprocess.CompletedProcess(args, 0, SUCCESS)
 
     with (
-        patch.object(check, "setup_error", return_value=None),
-        patch.object(check, "container", side_effect=invoke) as run,
+        patch.object(containers, "setup_error", return_value=None),
+        patch.object(containers, "container", side_effect=invoke) as run,
     ):
         assert check.main() == code
         assert {
