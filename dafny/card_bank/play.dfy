@@ -1,5 +1,5 @@
-// 配る、返す、渡すの 3 種類の手を何回進めても、枚数の約束が守られる。
-include "deal.dfy"
+// 配る、返す、渡すの 3 種類の手は、どれも決まりどおりに手札を変える。何回進めても、枚数の約束が守られる。
+include "one_answer.dfy"
 
 const ALL := 19
 
@@ -19,20 +19,60 @@ predicate Allowed(t: Table, move: Move) {
     cards <= t.hands[from]
 }
 
+// 1 手で、i 番目の人の手札が増える枚数。減るときはマイナス。
+function Gain(t: Table, move: Move, i: nat): int
+  requires t.bank >= 0 && Allowed(t, move) && i < |t.hands|
+{
+  match move
+  case Roll(due) => Share(t.bank, due, i)
+  case PayBack(who, cards) => if i == who then 0 - cards else 0
+  case Give(from, to, cards) =>
+    if i == from then 0 - cards else if i == to then cards else 0
+}
+
+// 決まりどおりに配るとき、i 番目の人がもらう枚数。
+function Share(bank: nat, due: seq<nat>, i: nat): nat
+  requires i < |due|
+{
+  if Sum(due) <= bank then due[i]
+  else if OnlyOne(due, i) then bank
+  else 0
+}
+
+// 1 回配って、手札に足す。
+method RollOnce(t: Table, due: seq<nat>) returns (after: Table)
+  requires |due| == |t.hands| && t.bank >= 0
+  ensures |after.hands| == |t.hands|
+  ensures after.bank + Sum(after.hands) == t.bank + Sum(t.hands)
+  ensures after.bank >= 0
+  ensures forall i :: 0 <= i < |due| ==>
+    after.hands[i] == t.hands[i] + Share(t.bank, due, i)
+{
+  var left, got := Deal(t.bank, due);
+  // 1 人だけがもらうとき、ほかの人が 0 枚であることは、合計から導く。
+  if Sum(due) > t.bank {
+    if who :| OnlyOne(due, who) {
+      OthersGetNothing(got, who, t.bank);
+    }
+  }
+  after := Table(left, AddEach(t.hands, got));
+}
+
 method Step(t: Table, move: Move) returns (after: Table)
   requires t.bank + Sum(t.hands) == ALL
   requires t.bank >= 0
   requires forall i :: 0 <= i < |t.hands| ==> t.hands[i] >= 0
   requires Allowed(t, move)
   ensures |after.hands| == |t.hands|
+  ensures forall i :: 0 <= i < |t.hands| ==>
+    after.hands[i] == t.hands[i] + Gain(t, move, i)
   ensures after.bank + Sum(after.hands) == ALL
   ensures after.bank >= 0
   ensures forall i :: 0 <= i < |after.hands| ==> after.hands[i] >= 0
 {
   match move
   case Roll(due) =>
-    var left, got := Deal(t.bank, due);
-    after := Table(left, AddEach(t.hands, got));
+    after := RollOnce(t, due);
   case PayBack(who, cards) =>
     after := Table(t.bank + cards, Change(t.hands, who, 0 - cards));
   case Give(from, to, cards) =>

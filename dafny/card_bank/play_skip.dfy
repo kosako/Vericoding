@@ -1,0 +1,15 @@
+// どの手でも何もしない。枚数の約束だけなら、これでも守れてしまう。
+include "play.dfy"
+
+method Skip(t: Table, move: Move) returns (after: Table)
+  requires t.bank + Sum(t.hands) == ALL
+  requires t.bank >= 0
+  requires forall i :: 0 <= i < |t.hands| ==> t.hands[i] >= 0
+  requires Allowed(t, move)
+  ensures |after.hands| == |t.hands|
+  ensures after.bank + Sum(after.hands) == ALL
+  ensures after.bank >= 0
+  ensures forall i :: 0 <= i < |after.hands| ==> after.hands[i] >= 0
+{
+  after := t;
+}
