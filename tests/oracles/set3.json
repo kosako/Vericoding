@@ -1,0 +1,122 @@
+{
+ "provisional": false,
+ "baseline": [
+  {
+   "file": "tests/set3.oracle.test.ts",
+   "ordinary": false,
+   "replays": true,
+   "passed": 5,
+   "failed": 0,
+   "skipped": 0
+  }
+ ],
+ "nondeterministic": [],
+ "results": [
+  {
+   "id": "splitBill.ts:M1",
+   "line": 4,
+   "operator": "value-undefined",
+   "original": "Math.floor(total / people)",
+   "replacement": "undefined",
+   "outcome": "killed",
+   "laws": [
+    "足すと合計"
+   ]
+  },
+  {
+   "id": "splitBill.ts:M2",
+   "line": 6,
+   "operator": "return-undefined",
+   "original": "[\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ]",
+   "replacement": "undefined",
+   "outcome": "crashed"
+  },
+  {
+   "id": "splitBill.ts:M3",
+   "line": 7,
+   "operator": "value-undefined",
+   "original": "new Array<number>(remainder).fill(base + 1)",
+   "replacement": "undefined",
+   "outcome": "crashed"
+  },
+  {
+   "id": "splitBill.ts:M4",
+   "line": 7,
+   "operator": "arithmetic-swap",
+   "original": "+",
+   "replacement": "-",
+   "outcome": "killed",
+   "laws": [
+    "足すと合計"
+   ]
+  },
+  {
+   "id": "splitBill.ts:M5",
+   "line": 8,
+   "operator": "value-undefined",
+   "original": "new Array<number>(people - remainder).fill(base)",
+   "replacement": "undefined",
+   "outcome": "crashed"
+  },
+  {
+   "id": "authored:drop-remainder",
+   "operator": "authored",
+   "original": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ]",
+   "replacement": "  return new Array<number>(people).fill(base)",
+   "line": 6,
+   "outcome": "killed",
+   "laws": [
+    "足すと合計"
+   ]
+  },
+  {
+   "id": "authored:one-pays-all",
+   "operator": "authored",
+   "original": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ]",
+   "replacement": "  return [total, ...new Array<number>(people - 1).fill(0)]",
+   "line": 6,
+   "outcome": "killed",
+   "laws": [
+    "差は最大 1 円"
+   ]
+  },
+  {
+   "id": "authored:remainder-from-last",
+   "operator": "authored",
+   "original": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ]",
+   "replacement": "  return [\n    ...new Array<number>(people - remainder).fill(base),\n    ...new Array<number>(remainder).fill(base + 1),\n  ]",
+   "line": 6,
+   "outcome": "killed",
+   "laws": [
+    "前の人は後ろの人より少なく払わない"
+   ]
+  },
+  {
+   "id": "authored:capped-at-20",
+   "operator": "authored",
+   "original": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ]",
+   "replacement": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ].slice(0, 20)",
+   "line": 6,
+   "outcome": "survived",
+   "class": "not-observed"
+  },
+  {
+   "id": "authored:capped-at-50",
+   "operator": "authored",
+   "original": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ]",
+   "replacement": "  return [\n    ...new Array<number>(remainder).fill(base + 1),\n    ...new Array<number>(people - remainder).fill(base),\n  ].slice(0, 50)",
+   "line": 6,
+   "outcome": "survived",
+   "class": "not-observed"
+  },
+  {
+   "id": "authored:same-remainder",
+   "operator": "authored",
+   "original": "total % people",
+   "replacement": "total - base * people",
+   "line": 5,
+   "outcome": "survived",
+   "class": "not-observed"
+  }
+ ]
+}
