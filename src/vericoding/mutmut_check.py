@@ -28,7 +28,11 @@ MISSED = {
     "capped_at_20": ("20 人で打ち切る", (1, 2, 3, 5)),
     "capped_at_50": ("50 人で打ち切る", (1, 2, 3, 4, 5)),
 }
-LABEL = {"killed": "気づいた", "survived": "見逃した", "no tests": "テストが通らない"}
+LABEL = {
+    "killed": "気づいた",
+    "survived": "見逃した",
+    "no tests": "書き換えた関数を呼ぶテストがない",
+}
 CONFIG = """[tool.mutmut]
 source_paths = ["src/"]
 only_mutate = ["src/vericoding/split_bill/correct.py", "src/vericoding/split_bill/properties.py"]
@@ -105,7 +109,7 @@ def measure(group: int, output: str) -> str:
     count = missed.count(correct.split_bill)
     detail = f"correct.py は 11 通り中 {count} 通りを見逃した。"
     if group == 5:
-        return detail + "properties.py は 16 通りにテストが通らないため比較しません。"
+        return detail + f"properties.py は「{LABEL['no tests']}」が 16 通りあるため比較しません。"
     return detail + f"properties.py は 19 通り中 {len(missed) - count} 通りを見逃した。"
 
 
