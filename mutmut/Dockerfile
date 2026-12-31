@@ -5,12 +5,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 
 COPY requirements.txt /tmp/requirements.txt
 RUN pip install --require-hashes --only-binary :all: -r /tmp/requirements.txt \
-    && rm /tmp/requirements.txt \
-    && install -d -o nobody -g nogroup /work
+    && rm /tmp/requirements.txt
 
-# mutmut は、書き換えたコードを作業場所の中に作る。元のコードは /work に複製して使う。
+# mutmut は、書き換えたコードを作業場所の中に作る。
+# /work に読み取り専用で渡した元のコードを、/tmp に複製して使う。
 USER nobody
-ENV HOME=/work
+ENV HOME=/tmp
 WORKDIR /work
 # mutmut は設定が無いと --version も動かない。既定では入っている部品を並べる。
 CMD ["pip", "list"]
