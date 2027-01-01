@@ -82,7 +82,10 @@ EXPECTED = {
 SUMMARY = "Dafny program verifier finished with "
 POSTCONDITION = "Error: a postcondition could not be proved on this return path"
 RELATED = "Related location: this is the postcondition that could not be proved"
-NESTED = r"[^:]+: Related location: this proposition could not be proved"
+NESTED = (
+    r"(?:/work/)?[\w.-]+\.dfy\([1-9]\d*,\d+\): "
+    r"Related location: this proposition could not be proved"
+)
 ZERO = "Error: possible division by zero"
 
 
