@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from vericoding.hidden_points import compare
+from vericoding.hidden_points import Clue, allocations, compare
 
 
 def test_comparison(capsys: pytest.CaptureFixture[str]) -> None:
@@ -20,3 +20,18 @@ def test_comparison(capsys: pytest.CaptureFixture[str]) -> None:
     assert rows[5][4:] == rows[6][4:]
     assert sum("の食い違い。" in line for line in lines) == 5
     assert sum("の言いすぎ。" in line for line in lines) == 4
+
+
+def test_comparison_reports_unexpected_results(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # 点が変わらなければ、今の点を使う 5 でも列挙で食い違いが出ない。
+    monkeypatch.setattr(allocations, "UNCHANGED", (Clue(2, 2, 0), Clue(9, 9, 1)))
+    monkeypatch.setattr(allocations, "CHANGED", ())
+    monkeypatch.setattr(compare, "GAMES", 1)
+
+    assert compare.main() > 0
+    lines = capsys.readouterr().out.splitlines()
+    deviations = [line for line in lines if "予想と違います" in line]
+    assert any(line.startswith("5 ") for line in deviations)
+    assert not any(line.startswith("0 ") for line in deviations)
