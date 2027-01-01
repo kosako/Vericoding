@@ -134,6 +134,8 @@ Dafny program verifier finished with 6 verified, 1 error
     assert check.matches(path, expected, 4, output)
     assert not check.matches(path, expected, 4, output.replace("(32,18)", "(31,21)"))
     assert not check.matches(path, expected, 4, output.replace("this proposition", "another"))
+    error = output.replace("(24,34): Related", "(24,34): Error: Related")
+    assert not check.matches(path, expected, 4, error)
     outer = "this is the postcondition that could not be proved"
     nested = "this proposition could not be proved"
     assert not check.matches(path, expected, 4, output.replace(outer, nested))

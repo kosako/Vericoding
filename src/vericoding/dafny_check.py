@@ -82,7 +82,7 @@ EXPECTED = {
 SUMMARY = "Dafny program verifier finished with "
 POSTCONDITION = "Error: a postcondition could not be proved on this return path"
 RELATED = "Related location: this is the postcondition that could not be proved"
-PROPOSITION = "Related location: this proposition could not be proved"
+NESTED = r"[^:]+: Related location: this proposition could not be proved"
 ZERO = "Error: possible division by zero"
 
 
@@ -112,7 +112,7 @@ def matches(path: Path, expected: Expectation, returncode: int, output: str) -> 
     else:
         message = RELATED
         # 約束が predicate のとき、Dafny は中で崩れた条件も示す。判定には外側の約束だけを使う。
-        diagnostics = [line for line in diagnostics if not line.endswith(PROPOSITION)]
+        diagnostics = [line for line in diagnostics if not re.fullmatch(NESTED, line)]
         if len(diagnostics) != 2 or not re.fullmatch(location + POSTCONDITION, diagnostics[0]):
             return False
     match = re.fullmatch(location + message, diagnostics[-1])
