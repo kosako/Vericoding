@@ -1,4 +1,4 @@
-"""割り勘とカードの各例について、Dafny が検査した結果を実測値と照合する。"""
+"""割り勘、カード、伏せた札の各例について、Dafny が検査した結果を実測値と照合する。"""
 
 import re
 import subprocess
@@ -65,11 +65,27 @@ EXPECTED = {
     "card_bank/play_missing_promise.dfy": Expectation("ensures after.bank >= 0"),
     "card_bank/play_take.dfy": Expectation(),
     "card_bank/play_take_unchecked.dfy": Expectation("ensures after.bank >= 0"),
+    "hidden_points/scene.dfy": Expectation(),
+    "hidden_points/scene_now.dfy": Expectation(),
+    "hidden_points/at_least.dfy": Expectation(),
+    "hidden_points/at_least_examples.dfy": Expectation(),
+    "hidden_points/at_least_zero.dfy": Expectation("ensures Possible(s, least)"),
+    "hidden_points/at_least_ignore_hidden.dfy": Expectation("ensures Possible(s, least)"),
+    "hidden_points/at_least_ignore_deck.dfy": Expectation("ensures w.mine >= AtLeast(s)"),
+    "hidden_points/at_least_off_by_one.dfy": Expectation("ensures Possible(s, least)"),
+    "hidden_points/at_least_now.dfy": Expectation("ensures Sum(held) <= SumCaps(ps)"),
+    "hidden_points/at_least_both_now.dfy": Expectation(),
+    "hidden_points/player_view.dfy": Expectation(),
+    "hidden_points/player_view_both_now.dfy": Expectation(),
 }
 
 SUMMARY = "Dafny program verifier finished with "
 POSTCONDITION = "Error: a postcondition could not be proved on this return path"
 RELATED = "Related location: this is the postcondition that could not be proved"
+NESTED = (
+    r"(?:/work/)?[\w.-]+\.dfy\([1-9]\d*,\d+\): "
+    r"Related location: this proposition could not be proved"
+)
 ZERO = "Error: possible division by zero"
 
 
@@ -98,6 +114,8 @@ def matches(path: Path, expected: Expectation, returncode: int, output: str) -> 
             return False
     else:
         message = RELATED
+        # 約束が predicate のとき、Dafny は中で崩れた条件も示す。判定には外側の約束だけを使う。
+        diagnostics = [line for line in diagnostics if not re.fullmatch(NESTED, line)]
         if len(diagnostics) != 2 or not re.fullmatch(location + POSTCONDITION, diagnostics[0]):
             return False
     match = re.fullmatch(location + message, diagnostics[-1])
