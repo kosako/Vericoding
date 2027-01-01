@@ -109,6 +109,36 @@ Dafny program verifier finished with 2 verified, 1 error
     assert not check.matches(path, expected, 4, output.replace("(10,17)", "(11,20)"))
 
 
+def test_nested_proposition_does_not_change_the_promise() -> None:
+    output = """
+at_least_zero.dfy(33,0): Error: a postcondition could not be proved on this return path
+   |
+33 | {
+   | ^
+
+at_least_zero.dfy(32,18): Related location: this is the postcondition that could not be proved
+   |
+32 |   ensures Possible(s, least)
+   |                   ^
+
+scene.dfy(24,34): Related location: this proposition could not be proved
+   |
+24 |   Sum(w.held) + w.inDeck + w.mine == ALL
+   |                                   ^^
+
+
+Dafny program verifier finished with 6 verified, 1 error
+"""
+    name = "hidden_points/at_least_zero.dfy"
+    path, expected = check.EXAMPLES / name, check.EXPECTED[name]
+    assert check.matches(path, expected, 4, output)
+    assert not check.matches(path, expected, 4, output.replace("(32,18)", "(31,21)"))
+    assert not check.matches(path, expected, 4, output.replace("this proposition", "another"))
+    outer = "this is the postcondition that could not be proved"
+    nested = "this proposition could not be proved"
+    assert not check.matches(path, expected, 4, output.replace(outer, nested))
+
+
 def test_uses_current_source_including_continuation(tmp_path: Path) -> None:
     name = "split_bill/split_first_takes_all.dfy"
     path = tmp_path / Path(name).name
